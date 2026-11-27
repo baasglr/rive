@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rive-opdrachten: bouw de Focus-app</title>
+<style>
+:root { --accent:#3b5bdb; --tekst:#212529; --zacht:#6c757d; --rand:#e9ecef; --bg:#f4f5f7; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--tekst); background:var(--bg); line-height:1.55; }
+header.hero { background:#fff; border-bottom:1px solid var(--rand); }
+.wrap { max-width:860px; margin:0 auto; padding:0 20px; }
+.hero .wrap { padding-top:40px; padding-bottom:40px; }
+h1 { font-size:2.1rem; margin:0 0 8px; }
+h1 span { color:var(--accent); }
+.lead { font-size:1.1rem; color:var(--zacht); max-width:640px; }
+.vergelijk { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px; }
+.vergelijk figure { margin:0; background:var(--bg); border:1px solid var(--rand); border-radius:14px; padding:14px; }
+.vergelijk img { width:100%; height:420px; object-fit:cover; object-position:top; border-radius:8px; display:block; }
+.vergelijk figcaption { font-weight:600; margin-bottom:10px; }
+.vergelijk figcaption small { display:block; font-weight:400; color:var(--zacht); }
+.knop { display:inline-block; margin-top:24px; background:var(--accent); color:#fff; padding:12px 22px; border-radius:999px; text-decoration:none; font-weight:600; }
+main.wrap { padding-top:24px; padding-bottom:64px; }
+h2 { margin-top:48px; padding-top:8px; border-top:3px solid var(--accent); display:inline-block; }
+.kaart { background:#fff; border:1px solid var(--rand); border-radius:16px; padding:24px 28px; margin:20px 0; box-shadow:0 1px 2px rgba(0,0,0,.03); }
+.kaart h3 { margin-top:0; font-size:1.3rem; }
+.kaart img { max-width:100%; border-radius:10px; border:1px solid var(--rand); }
+pre { background:#1e2128; color:#e9ecef; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:.92rem; }
+code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:.92em; }
+p code, li code, td code { background:#eef1f6; padding:1px 5px; border-radius:4px; }
+table { border-collapse:collapse; width:100%; background:#fff; border-radius:12px; overflow:hidden; border:1px solid var(--rand); }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--rand); vertical-align:top; }
+th { background:#f8f9fa; }
+a { color:var(--accent); }
+footer { color:var(--zacht); font-size:.9rem; padding:24px 0 48px; }
+@media (max-width:700px) { .vergelijk { grid-template-columns:1fr; } .vergelijk img { height:auto; } }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Bouw de <span>Focus</span>-app met Rive</h1>
+    <p class="lead">Je krijgt een studieplanner met lege plekken. Bij elke opdracht vul je één plek met een interactieve Rive-animatie en een paar regels code. Na 11 opdrachten leeft de hele app.</p>
+    <div class="vergelijk">
+      <figure>
+        <figcaption>Waar je begint<small>Elke stippellijn is een opdracht. Het nummer is de kaart.</small></figcaption>
+        <img src="img/overzicht.png" alt="De lege Focus-app met genummerde plekken">
+      </figure>
+      <figure>
+        <figcaption>Waar je heen gaat<small>Impressie van de afgebouwde app.</small></figcaption>
+        <img src="img/focus-eindresultaat.gif" alt="Animatie van de afgebouwde Focus-app">
+      </figure>
+    </div>
+    <a class="knop" href="downloads/focus-zelf-coderen.zip">Download de startversie</a>
+  </div>
+</header>
+<main class="wrap">
+<p>Je bouwt de webapp <strong>Focus</strong> af met animaties van andere makers. Bij elke opdracht download je een Rive-bestand, zet je het in de app en schrijf je één tot drie regels code. Bij de laatste twee opdrachten leer je remixen: dan pas je het bestand eerst zelf aan in Rive.</p>
+
+<h2>Zo werkt elke opdracht</h2>
+<ol>
+<li><strong>Download:</strong> open het voorbeeld en klik op <strong>Download</strong>. Je krijgt een <code>.riv</code>-bestand.</li>
+<li><strong>Hernoem en verplaats:</strong> geef het de naam van de kaart en zet het in de map <code>riv/</code> van de app.</li>
+<li><strong>Schrijf je code</strong> in <code>app.js</code>, onder het kopje van de opdracht.</li>
+<li><strong>Test:</strong> open <code>index.html</code> met <strong>Live Server</strong> in VS Code.</li>
+</ol>
+<p><strong>Werkt het niet?</strong> In de stippellijn staat wat er mis is: "nog geen code" of "bestand ontbreekt". Meer staat in de console (<strong>F12</strong>).</p>
+<p><strong>Credits:</strong> de voorbeelden zijn CC BY. Zet de naam van de maker onderaan de app.</p>
+
+<h2>Spiekbrief</h2>
+<table>
+<thead>
+<tr>
+<th>Wat wil je?</th>
+<th>Wat typ je?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Een Rive-bestand laden</td>
+<td><code>const knop = laadRive("naam");</code></td>
+</tr>
+<tr>
+<td>Iets doen als iemand klikt</td>
+<td><code>knop.bijKlik(functie);</code></td>
+</tr>
+<tr>
+<td>Een waarde in Rive zetten</td>
+<td><code>knop.zet("naam", waarde);</code></td>
+</tr>
+<tr>
+<td>Een trigger in Rive afvuren</td>
+<td><code>knop.vuur("naam");</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>"naam"</code> bij <code>laadRive</code> is de bestandsnaam zonder <code>.riv</code>. Bij <code>bijKlik</code> schrijf je de functie zonder haakjes.</p>
+<table>
+<thead>
+<tr>
+<th>Functie van de app</th>
+<th>Wat doet het?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verbergLaadscherm()</code></td>
+<td>laadscherm weg na 2 seconden</td>
+</tr>
+<tr>
+<td><code>verbergSpinner()</code></td>
+<td>spinner weg als de taken geladen zijn</td>
+</tr>
+<tr>
+<td><code>nieuweTaak</code></td>
+<td>vraagt om een nieuwe taak</td>
+</tr>
+<tr>
+<td><code>startTimer</code></td>
+<td>start de focus-timer</td>
+</tr>
+<tr>
+<td><code>wisselDonker</code></td>
+<td>app donker of licht</td>
+</tr>
+<tr>
+<td><code>vinkAf</code></td>
+<td>taak doorstrepen</td>
+</tr>
+<tr>
+<td><code>telFavoriet</code></td>
+<td>favoriet erbij of eraf</td>
+</tr>
+<tr>
+<td><code>bijUpload(...)</code></td>
+<td>geeft tijdens een upload het percentage, 0 tot 100</td>
+</tr>
+<tr>
+<td><code>wacht(seconden, ...)</code></td>
+<td>even wachten</td>
+</tr>
+<tr>
+<td><code>emailKlopt()</code></td>
+<td>staat er een @ in het e-mailadres?</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Niveau 1: laten zien</h2>
+
+<article class="kaart">
+<h3>1.1 Laadscherm</h3>
+<p><img loading="lazy" alt="Plek 1.1: het laadscherm over de hele app" src="img/laadscherm.png" /></p>
+<p><strong>Waar:</strong> over de hele app heen, meteen bij het openen.</p>
+<p><strong>Wat het doet:</strong> de bal stuitert terwijl de app "laadt". Na 2 seconden verdwijnt het laadscherm en zie je de app.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/9452-17967-bouncing-ball/">Bouncing Ball</a> (willbanh) · opslaan als <code>laadscherm.riv</code></p>
+<p><strong>Schrijf zelf:</strong></p>
+<pre><code class="language-js">laadRive(&quot;laadscherm&quot;);
+verbergLaadscherm();
+</code></pre>
+<p><strong>Klaar:</strong> bij het openen stuitert de bal, daarna zie je de app.</p>
+<p><strong>Probeer:</strong> haal de tweede regel weg. Wat gebeurt er?</p>
+
+</article>
+<article class="kaart">
+<h3>1.2 Lege lijst</h3>
+<p><img loading="lazy" alt="Plek 1.2: onder de takenlijst" src="img/leeg.png" /></p>
+<p><strong>Waar:</strong> in de kaart "Mijn taken", onder de takenlijst.</p>
+<p><strong>Wat het doet:</strong> verschijnt pas als alle taken zijn afgevinkt, als beloning. Het werkt dus pas na 2.4.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/community/files/14857-28034-rive-101-48-exercise-the-bouncing-ball/">Rive 101 oefening: The Bouncing Ball</a> (tiagoom) · opslaan als <code>leeg.riv</code></p>
+<p><strong>Schrijf zelf:</strong></p>
+<pre><code class="language-js">laadRive(&quot;leeg&quot;);
+</code></pre>
+<p><strong>Klaar:</strong> vink alles af en de bal springt onder "Alles af!".</p>
+
+</article>
+<article class="kaart">
+<h3>1.3 Spinner</h3>
+<p><img loading="lazy" alt="Plek 1.3: boven de takenlijst" src="img/spinner.png" /></p>
+<p><strong>Waar:</strong> in de kaart "Mijn taken", boven de eerste taak.</p>
+<p><strong>Wat het doet:</strong> draait terwijl de taken "laden" en verdwijnt dan vanzelf.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/15716-29634-circle-spinner-animation-loading-animation/">Circle Spinner Animation</a> (akansha) · opslaan als <code>spinner.riv</code></p>
+<p><strong>Schrijf zelf:</strong> twee regels, net als bij 1.1. Welke functie verbergt de spinner?</p>
+<p><strong>Klaar:</strong> de spinner draait even en is dan weg.</p>
+
+</article>
+<h2>Niveau 2: reageren op klikken</h2>
+<p>Rive doet de animatie bij hover en klik. Jouw code zegt wat de app daarna doet.</p>
+
+<article class="kaart">
+<h3>2.1 Nieuwe-taak-knop</h3>
+<p><img loading="lazy" alt="Plek 2.1: onderaan de takenlijst" src="img/nieuwe-taak.png" /></p>
+<p><strong>Waar:</strong> onderaan de kaart "Mijn taken".</p>
+<p><strong>Wat het doet:</strong> licht op als je eroverheen gaat. Een klik opent een venster waarin je een nieuwe taak typt.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/community/files/3206-6752-hover-button/">Hover Button</a> (Uba) · opslaan als <code>nieuwe-taak.riv</code></p>
+<p><strong>Schrijf zelf:</strong></p>
+<pre><code class="language-js">const nieuw = laadRive(&quot;nieuwe-taak&quot;);
+nieuw.bijKlik(nieuweTaak);
+</code></pre>
+<p><strong>Klaar:</strong> klikken voegt een taak toe aan de lijst.</p>
+<p><strong>Probeer:</strong> schrijf <code>nieuweTaak()</code> met haakjes. Wat gebeurt er?</p>
+
+</article>
+<article class="kaart">
+<h3>2.2 Start-knop</h3>
+<p><img loading="lazy" alt="Plek 2.2: onder de timer" src="img/start.png" /></p>
+<p><strong>Waar:</strong> in de kaart "Focus-timer", onder 25:00.</p>
+<p><strong>Wat het doet:</strong> deukt in als je klikt en start de timer.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/community/files/16038-30157-interactive-button/">Interactive Button</a> (pranav.trehan) · opslaan als <code>start.riv</code></p>
+<p><strong>Schrijf zelf:</strong> zelfde patroon als 2.1, met <code>startTimer</code>.</p>
+<p><strong>Klaar:</strong> de timer telt af.</p>
+
+</article>
+<article class="kaart">
+<h3>2.3 Dark mode</h3>
+<p><img loading="lazy" alt="Plek 2.3: rechtsboven in de kop" src="img/darkmode.png" /></p>
+<p><strong>Waar:</strong> rechtsboven in de kop, naast de titel Focus.</p>
+<p><strong>Wat het doet:</strong> schakelt om bij een klik en zet de hele app donker of licht.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/850-1653-smiley-switch/">Smiley Switch</a> (guidorosso) · opslaan als <code>darkmode.riv</code></p>
+<p><strong>Schrijf zelf:</strong> zelfde patroon, met <code>wisselDonker</code>.</p>
+<p><strong>Klaar:</strong> de app wordt donker en weer licht.</p>
+
+</article>
+<article class="kaart">
+<h3>2.4 Taak afvinken</h3>
+<p><img loading="lazy" alt="Plek 2.4: links van elke taak" src="img/checkbox.png" /></p>
+<p><strong>Waar:</strong> links van elke taak.</p>
+<p><strong>Wat het doet:</strong> een klik zet een vinkje en streept de taak door. Zijn alle taken af, dan verschijnt 1.2.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/21724-40775-checkbox-animation/">Checkbox Animation</a> (mbangngu) · opslaan als <code>checkbox.riv</code></p>
+<p><strong>Schrijf zelf:</strong> zelfde patroon, met <code>vinkAf</code>. Eén keer typen werkt voor alle taken.</p>
+<p><strong>Klaar:</strong> elke taak streept door, ook nieuwe taken uit 2.1.</p>
+
+</article>
+<article class="kaart">
+<h3>2.5 Favoriet</h3>
+<p><img loading="lazy" alt="Plek 2.5: rechts van elke taak" src="img/like.png" /></p>
+<p><strong>Waar:</strong> rechts van elke taak.</p>
+<p><strong>Wat het doet:</strong> het hartje popt bij een klik en de teller "Favorieten" gaat omhoog of omlaag.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/1683-3324-like-button/">Like button</a> (josegm.eth) · opslaan als <code>like.riv</code></p>
+<p><strong>Schrijf zelf:</strong> zelfde patroon, met <code>telFavoriet</code>.</p>
+<p><strong>Klaar:</strong> de teller verandert bij elke klik.</p>
+
+</article>
+<article class="kaart">
+<h3>2.6 Mascotte</h3>
+<p><img loading="lazy" alt="Plek 2.6: linksboven in de kop" src="img/mascotte.png" /></p>
+<p><strong>Waar:</strong> linksboven in de kop.</p>
+<p><strong>Wat het doet:</strong> de ogen volgen je muis over de hele kop. Daar is geen code voor nodig, dat doet Rive zelf.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/4786-9652-eyes-following-cursor/">Eyes following cursor</a> (Langos58) · opslaan als <code>mascotte.riv</code></p>
+<p><strong>Schrijf zelf:</strong> één regel.</p>
+<p><strong>Klaar:</strong> de ogen kijken naar je muis.</p>
+
+</article>
+<h2>Remixen: zo werkt het</h2>
+<p>Bij de laatste twee opdrachten stuurt jouw code de animatie aan. Daarvoor moet je weten wat er in het bestand zit. Daarom remix je het eerst.</p>
+<p><strong>Remixen = een eigen, bewerkbare kopie maken in Rive.</strong> Het origineel blijft van de maker.</p>
+<ol>
+<li>Log in op rive.app. Een gratis account is genoeg.</li>
+<li>Open het voorbeeld en klik op <strong>Remix in Rive</strong>. De kopie opent in de Rive-editor en staat daarna bij je eigen bestanden.</li>
+<li><strong>Kijk rond.</strong> Links staan de lagen. Onderin staan de animaties en de <strong>State Machine</strong>. Klik op de State Machine: daar zie je de <strong>Inputs</strong>, of in nieuwere bestanden de properties van het <strong>View Model</strong>. Die namen gebruik je bij <code>zet</code> en <code>vuur</code>.</li>
+<li><strong>Pas aan.</strong> Selecteer een vorm en verander rechts de kleur bij <strong>Fill</strong>. Druk op <strong>Play</strong> om te testen.</li>
+<li><strong>Exporteer.</strong> Kies <strong>Publish → To .riv</strong> of in het menu <strong>Export → For Runtime</strong>. Sla het op met de naam van de kaart in <code>riv/</code>.</li>
+</ol>
+<p><strong>Goed om te weten:</strong>
+- Op het gratis plan kun je maar een paar bestanden tegelijk hebben. Verwijder oude remixen als je er tegenaan loopt.
+- Exports vanuit het gratis plan spelen eerst een Rive-splashscreen af. Daarna komt de animatie.</p>
+
+<h2>Niveau 3: de app stuurt Rive aan</h2>
+
+<article class="kaart">
+<h3>3.1 Upload-voortgang</h3>
+<p><img loading="lazy" alt="Plek 3.1: onder de knop Bestand kiezen" src="img/voortgang.png" /></p>
+<p><strong>Waar:</strong> in de kaart "Bestand uploaden", onder de knop om een bestand te kiezen.</p>
+<p><strong>Wat het doet:</strong> kies een bestand, dan loopt de balk in 3 seconden van 0 naar 100%. Jouw code geeft het percentage door aan Rive.</p>
+<p><strong>Remix:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/6578-12753-progress-bar/">Progress Bar</a> (sadjad) · geef de balk jouw app-kleur · exporteer als <code>voortgang.riv</code></p>
+<p><strong>Zoek in Rive:</strong> de naam van het getal dat de balk vult.</p>
+<p><strong>Schrijf zelf:</strong></p>
+<pre><code class="language-js">const balk = laadRive(&quot;voortgang&quot;);
+bijUpload((procent) =&gt; {
+  balk.zet(&quot;progress&quot;, procent);
+});
+</code></pre>
+<p>Verander <code>"progress"</code> in de naam die je in Rive vond.</p>
+<p><strong>Klaar:</strong> de balk volgt de upload.</p>
+
+</article>
+<article class="kaart">
+<h3>3.2 Verzendknop</h3>
+<p><img loading="lazy" alt="Plek 3.2: onder het feedbackformulier" src="img/verstuur.png" /></p>
+<p><strong>Waar:</strong> in de kaart "Feedback", onder het tekstvak.</p>
+<p><strong>Wat het doet:</strong> een klik laat eerst laden zien. Na 2 seconden volgt gelukt (met @ in het e-mailadres) of mislukt (zonder @).</p>
+<p><strong>Remix:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/14742-27809-loading-to-success-and-failure-states/">Loading to success and failure states</a> (khadsemayur) · eigen kleur en tekst · exporteer als <code>verstuur.riv</code></p>
+<p><strong>Zoek in Rive:</strong> de namen voor laden, gelukt en mislukt. Zijn het triggers (je gebruikt <code>vuur</code>) of true/false (je gebruikt <code>zet</code>)?</p>
+<p><strong>Schrijf zelf:</strong></p>
+<pre><code class="language-js">const verstuur = laadRive(&quot;verstuur&quot;);
+verstuur.bijKlik(() =&gt; {
+  verstuur.vuur(&quot;loading&quot;);
+  wacht(2, () =&gt; {
+    if (emailKlopt()) {
+      verstuur.vuur(&quot;success&quot;);
+    } else {
+      verstuur.vuur(&quot;failure&quot;);
+    }
+  });
+});
+</code></pre>
+<p><strong>Klaar:</strong> zonder @ mislukt het, met @ lukt het.</p>
+<p><strong>Probeer:</strong> maak de wachttijd 5 seconden.</p>
+</article>
+</main>
+<footer class="wrap">Voorbeeldanimaties: CC BY, van de makers die bij elke opdracht staan.</footer>
+</body>
+</html>
