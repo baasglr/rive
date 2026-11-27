@@ -55,7 +55,7 @@ footer { color:var(--zacht); font-size:.9rem; padding:24px 0 48px; }
   </div>
 </header>
 <main class="wrap">
-<p>Je bouwt de webapp <strong>Focus</strong> af met animaties van andere makers. Bij elke opdracht download je een Rive-bestand, zet je het in de app en schrijf je één tot drie regels code. Bij de laatste twee opdrachten leer je remixen: dan pas je het bestand eerst zelf aan in Rive.</p>
+<p>Je bouwt de webapp <strong>Focus</strong> af met animaties van andere makers. Bij elke opdracht download je een Rive-bestand, zet je het in de app en schrijf je één tot drie regels code.</p>
 
 <h2>Zo werkt elke opdracht</h2>
 <ol>
@@ -251,36 +251,23 @@ nieuw.bijKlik(nieuweTaak);
 <p><strong>Klaar:</strong> de ogen kijken naar je muis.</p>
 
 </article>
-<h2>Remixen: zo werkt het</h2>
-<p>Bij de laatste twee opdrachten stuurt jouw code de animatie aan. Daarvoor moet je weten wat er in het bestand zit. Daarom remix je het eerst.</p>
-<p><strong>Remixen = een eigen, bewerkbare kopie maken in Rive.</strong> Het origineel blijft van de maker.</p>
-<ol>
-<li>Log in op rive.app. Een gratis account is genoeg.</li>
-<li>Open het voorbeeld en klik op <strong>Remix in Rive</strong>. De kopie opent in de Rive-editor en staat daarna bij je eigen bestanden.</li>
-<li><strong>Kijk rond.</strong> Links staan de lagen. Onderin staan de animaties en de <strong>State Machine</strong>. Klik op de State Machine: daar zie je de <strong>Inputs</strong>, of in nieuwere bestanden de properties van het <strong>View Model</strong>. Die namen gebruik je bij <code>zet</code> en <code>vuur</code>.</li>
-<li><strong>Pas aan.</strong> Selecteer een vorm en verander rechts de kleur bij <strong>Fill</strong>. Druk op <strong>Play</strong> om te testen.</li>
-<li><strong>Exporteer.</strong> Kies <strong>Publish → To .riv</strong> of in het menu <strong>Export → For Runtime</strong>. Sla het op met de naam van de kaart in <code>riv/</code>.</li>
-</ol>
-<p><strong>Goed om te weten:</strong>
-- Op het gratis plan kun je maar een paar bestanden tegelijk hebben. Verwijder oude remixen als je er tegenaan loopt.
-- Exports vanuit het gratis plan spelen eerst een Rive-splashscreen af. Daarna komt de animatie.</p>
-
 <h2>Niveau 3: de app stuurt Rive aan</h2>
+<p>Nu vertelt jouw code aan Rive wat het moet doen. Daarvoor heb je de namen uit het bestand nodig. Die staan in de console (<strong>F12</strong>) zodra het bestand geladen is.</p>
 
 <article class="kaart">
 <h3>3.1 Upload-voortgang</h3>
 <p><img loading="lazy" alt="Plek 3.1: onder de knop Bestand kiezen" src="img/voortgang.png" /></p>
 <p><strong>Waar:</strong> in de kaart "Bestand uploaden", onder de knop om een bestand te kiezen.</p>
 <p><strong>Wat het doet:</strong> kies een bestand, dan loopt de balk in 3 seconden van 0 naar 100%. Jouw code geeft het percentage door aan Rive.</p>
-<p><strong>Remix:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/6578-12753-progress-bar/">Progress Bar</a> (sadjad) · geef de balk jouw app-kleur · exporteer als <code>voortgang.riv</code></p>
-<p><strong>Zoek in Rive:</strong> de naam van het getal dat de balk vult.</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/6578-12753-progress-bar/">Progress Bar</a> (sadjad) · opslaan als <code>voortgang.riv</code></p>
+<p><strong>Zoek in de console:</strong> de naam van het getal dat de balk vult.</p>
 <p><strong>Schrijf zelf:</strong></p>
 <pre><code class="language-js">const balk = laadRive(&quot;voortgang&quot;);
 bijUpload((procent) =&gt; {
   balk.zet(&quot;progress&quot;, procent);
 });
 </code></pre>
-<p>Verander <code>"progress"</code> in de naam die je in Rive vond.</p>
+<p>Verander <code>"progress"</code> in de naam uit de console.</p>
 <p><strong>Klaar:</strong> de balk volgt de upload.</p>
 
 </article>
@@ -289,8 +276,8 @@ bijUpload((procent) =&gt; {
 <p><img loading="lazy" alt="Plek 3.2: onder het feedbackformulier" src="img/verstuur.png" /></p>
 <p><strong>Waar:</strong> in de kaart "Feedback", onder het tekstvak.</p>
 <p><strong>Wat het doet:</strong> een klik laat eerst laden zien. Na 2 seconden volgt gelukt (met @ in het e-mailadres) of mislukt (zonder @).</p>
-<p><strong>Remix:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/14742-27809-loading-to-success-and-failure-states/">Loading to success and failure states</a> (khadsemayur) · eigen kleur en tekst · exporteer als <code>verstuur.riv</code></p>
-<p><strong>Zoek in Rive:</strong> de namen voor laden, gelukt en mislukt. Zijn het triggers (je gebruikt <code>vuur</code>) of true/false (je gebruikt <code>zet</code>)?</p>
+<p><strong>Download:</strong> <a target="_blank" rel="noopener" href="https://rive.app/marketplace/14742-27809-loading-to-success-and-failure-states/">Loading to success and failure states</a> (khadsemayur) · opslaan als <code>verstuur.riv</code></p>
+<p><strong>Zoek in de console:</strong> de namen voor laden, gelukt en mislukt. Zijn het triggers (je gebruikt <code>vuur</code>) of true/false (je gebruikt <code>zet</code>)?</p>
 <p><strong>Schrijf zelf:</strong></p>
 <pre><code class="language-js">const verstuur = laadRive(&quot;verstuur&quot;);
 verstuur.bijKlik(() =&gt; {
